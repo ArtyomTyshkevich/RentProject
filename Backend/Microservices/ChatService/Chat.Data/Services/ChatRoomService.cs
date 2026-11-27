@@ -2,7 +2,7 @@
 using Chat.Applicaton.Interfaces;
 using Chat.Domain.Models.Entites;
 
-namespace Chat.Application.Services.Implementation
+namespace Chat.Data.Services
 {
     public class ChatRoomService : IChatRoomService
     {

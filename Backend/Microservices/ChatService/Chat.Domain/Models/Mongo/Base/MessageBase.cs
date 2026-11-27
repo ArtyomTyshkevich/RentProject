@@ -10,8 +10,9 @@ namespace Chat.Domain.Models.Mongo.Base
         [BsonId]
         [BsonRepresentation(BsonType.ObjectId)]
         public string Id { get; set; } = null!;
-
+        [BsonGuidRepresentation(GuidRepresentation.Standard)]
         public Guid ChatRoomId { get; set; }
+        [BsonGuidRepresentation(GuidRepresentation.Standard)]
         public Guid SenderId { get; set; }
         public DateTime SentAt { get; set; } = DateTime.UtcNow;
         public bool IsRead { get; set; }

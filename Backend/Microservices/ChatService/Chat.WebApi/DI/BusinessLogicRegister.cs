@@ -1,9 +1,9 @@
-﻿using Chat.Application.Services;
-using Chat.Application.Services.Implementation;
-using Chat.Applicaton.Interfaces;
+﻿using Chat.Applicaton.Interfaces;
 using Chat.Applicaton.Mappers;
+using Chat.Data;
 using Chat.Data.Repositories;
 using Chat.Data.Repositories.UnitOfWork;
+using Chat.Data.Services;
 using Chat.WebApi.Configuration;
 
 namespace Chat.WebApi.DI
@@ -21,7 +21,7 @@ namespace Chat.WebApi.DI
             services.AddScoped<IChatRoomRepository, ChatRoomRepository>();
             services.AddScoped<IUnitOfWork, UnitOfWork>();
             services.AddScoped<IChatRoomService, ChatRoomService>();
-            services.AddScoped<MessageService>();
+            services.AddScoped<IMessageService, MessageService>();
             services.AddSignalR();
         }
     }
