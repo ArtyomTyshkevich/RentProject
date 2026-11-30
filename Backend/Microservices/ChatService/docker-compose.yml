@@ -1,0 +1,58 @@
+version: '3.9'
+
+networks:
+  backend:
+    driver: bridge
+
+services:
+  user.api:
+    container_name: chat-api
+    build:
+      context: .
+      dockerfile: Chat.WebApi/Dockerfile
+    networks:
+      - backend
+    environment:
+      - Jwt__Secret=superSecretKey@345432242344324245
+      - Jwt__Issuer=https://localhost:5001
+      - Jwt__Audience=https://localhost:5001
+      - Jwt__TokenValidityInMinutes=1
+      - ConnectionStrings__DefaultConnection=Server=chat-db;Database=ChatDb;User Id=sa;Password=password@12345#;TrustServerCertificate=True;
+      - BookStoreDatabase__ConnectionString=mongodb://mongo-db:27017
+      - BookStoreDatabase__DatabaseName=BookStore
+      - BookStoreDatabase__BooksCollectionName=Books
+    depends_on:
+      - authdb
+      - mongodb
+    ports:
+      - "8002:80"
+      - "8082:443"
+
+  authdb:
+    container_name: chat-db
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=password@12345#
+    networks:
+      - backend
+    ports:
+      - "8007:1433"
+
+  mongodb:
+    container_name: mongo-db
+    image: mongo:7.0
+    restart: unless-stopped
+    networks:
+      - backend
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=root
+      - MONGO_INITDB_ROOT_PASSWORD=password@12345#
+      - MONGO_INITDB_DATABASE=BookStore
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
